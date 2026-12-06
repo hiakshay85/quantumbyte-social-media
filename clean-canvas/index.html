@@ -63,7 +63,8 @@ nav a:hover::after{right:0}
 .menu{display:none;margin-left:auto;background:none;border:0;color:var(--ink);width:44px;height:44px;cursor:pointer;padding:0}
 /* hero */
 .hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(56px,7vw,96px);position:relative}
-.hero::before{content:"";position:absolute;right:-10vw;top:-12vw;width:48vw;height:48vw;border-radius:50%;background:radial-gradient(circle,rgba(233,214,220,.75),rgba(233,214,220,0) 65%);pointer-events:none}
+.hero{overflow:hidden}@supports(overflow-x:clip){.hero{overflow:visible;overflow-x:clip}}
+.hero::before{content:"";position:absolute;right:-10vw;top:2vw;width:48vw;height:48vw;border-radius:50%;background:radial-gradient(circle,rgba(233,214,220,.75),rgba(233,214,220,0) 65%);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center;position:relative}
 .hero h1{font-size:clamp(46px,6.4vw,88px);line-height:1;font-weight:400}
 .hero h1 .ln{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em 0;margin-bottom:-.1em}
@@ -125,6 +126,52 @@ nav a:hover::after{right:0}
 .skinrows div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
 .skinrows span:last-child{white-space:nowrap;color:var(--soft)}
 .acc{display:none}
+
+/* v4: gold foil accents, used sparingly on a few key words */
+.gold{background:linear-gradient(100deg,#7E5A1C 0%,#A87A2A 26%,#D9B262 44%,#F0D592 50%,#D9B262 56%,#A87A2A 74%,#7E5A1C 100%);background-size:250% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding-right:.04em}
+.gold.lt{background-image:linear-gradient(100deg,#B98A3A 0%,#D9AE62 26%,#F0D394 44%,#FFF1C9 50%,#F0D394 56%,#D9AE62 74%,#B98A3A 100%)}
+.hero h1 .gold{animation:sheen 2.6s var(--ease) 1.5s both}
+.reveal .gold.sh{background-position:0 0}
+.reveal.in .gold.sh{animation:sheen 2.6s var(--ease) .6s both}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.trust b.gold{color:transparent}
+.goldrule{display:block;width:56px;height:1px;margin:22px 0 0;background:linear-gradient(90deg,#A87A2A,#F0D592,#A87A2A)}
+.closing .goldrule{margin:26px auto 0}
+/* v4: treatments follow the scroll on desktop */
+.txs{position:relative}
+.txs.on{height:calc(100vh + 4 * 46vh)}
+.txs.on .tx{position:sticky;top:96px}
+.txs.on .tpanel{position:relative;top:0}
+.txs.on .tpanel figure{aspect-ratio:auto;height:clamp(220px,calc(100vh - 520px),460px)}
+.tlist{position:relative}
+.rail{display:none}
+.txs.on .rail{display:block;position:absolute;left:-22px;top:0;bottom:0;width:1px;background:var(--line)}
+.txs.on .rail i{position:absolute;inset:0;background:linear-gradient(#D9B262,#A87A2A);transform-origin:top;transform:scaleY(0)}
+.txs.on .tbtn .pr{transition:color .3s}
+.txs.on .tbtn[aria-selected=true] .pr{color:var(--gold)}
+.hint{display:none;font-size:13px;color:var(--soft);margin-top:18px;letter-spacing:.04em}
+.txs.on .hint{display:flex;align-items:center;gap:10px}
+.hint::before{content:"";width:1px;height:22px;background:linear-gradient(var(--gold),transparent)}
+/* v4: mobile treatment cards open as they scroll into view */
+.mc{border-bottom:1px solid var(--line)}
+.mc:first-child{border-top:1px solid var(--line)}
+.mh{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:16px;padding:22px 0;font:400 25px/1.25 "Cormorant Garamond",serif;transition:color .4s}
+.mh .pr{font:300 13px/1.3 Jost,sans-serif;color:var(--soft);margin-left:auto;text-align:right;max-width:8.5em;transition:color .4s}
+.mh::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 14px no-repeat;transition:transform .5s var(--ease)}
+.mh:focus-visible{outline:2px solid var(--gold)}
+.mc.open .mh{color:var(--wine);font-style:italic}
+.mc.open .mh .pr{color:var(--gold)}
+.mc.open .mh::after{transform:rotate(45deg)}
+.mb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease)}
+.mc.open .mb{grid-template-rows:1fr}
+.mbi{overflow:hidden;min-height:0}
+.mbi figure{margin:0 0 18px;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease) .1s}
+.mbi figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease) .1s}
+.mc.open .mbi figure{clip-path:inset(0)}
+.mc.open .mbi figure img{transform:none}
+.mbi .tx2{color:var(--soft);padding-bottom:28px;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease) .3s,transform .7s var(--ease) .3s}
+.mc.open .mbi .tx2{opacity:1;transform:none}
+@media print{.gold,.gold.lt{background:none!important;-webkit-text-fill-color:currentColor;color:#9A7128!important}.gold.lt{color:#D9AE62!important}.mb{grid-template-rows:1fr!important}.mbi figure{clip-path:none!important}.mbi .tx2{opacity:1!important;transform:none!important}.txs.on{height:auto!important}.txs.on .tx{position:static}}
 /* how it works */
 .how{background:var(--blush)}
 .how .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
@@ -242,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
 .par{will-change:transform}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.strip .run{animation:none}.badge svg{animation:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.strip .run{animation:none}.badge svg{animation:none}.gold{animation:none!important;background-position:0 0!important}}
 @media print{.reveal,.fade,.float{opacity:1!important;transform:none!important;animation:none!important}.hero h1 .ln>span,.arch .ph,.arch .ph img{animation:none!important;transform:none!important;clip-path:none!important}.arch .ring{opacity:1!important;clip-path:none!important;animation:none!important}header{position:static}.mbar,.bk{display:none!important}}
 /* booking page */
 .bk{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;display:none}
@@ -306,13 +353,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <main id="top">
 <section class="band hero"><div class="wrap">
 <div>
-<h1 aria-label="Laser removal, done properly. One clinician, every visit."><span class="ln" aria-hidden="true"><span>Laser removal,</span></span> <span class="ln" aria-hidden="true"><span style="animation-delay:.12s"><i>done properly.</i></span></span> <span class="ln" aria-hidden="true"><span style="animation-delay:.24s">One clinician,</span></span> <span class="ln" aria-hidden="true"><span style="animation-delay:.36s">every visit.</span></span></h1>
+<h1 aria-label="Laser removal, done properly. One clinician, every visit."><span class="ln" aria-hidden="true"><span>Laser removal,</span></span> <span class="ln" aria-hidden="true"><span style="animation-delay:.12s"><i class="gold">done properly.</i></span></span> <span class="ln" aria-hidden="true"><span style="animation-delay:.24s">One clinician,</span></span> <span class="ln" aria-hidden="true"><span style="animation-delay:.36s">every visit.</span></span></h1>
 <p class="lede fade" style="animation-delay:.55s">Tattoos, microblading, permanent makeup and SMP, treated one on one by Marina Munroe in her private Bedford clinic. An honest plan from your first visit, and you set the pace at every session.</p>
 <div class="ctas fade" style="animation-delay:.7s"><button class="btn" data-book>Book a free consultation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button><a class="tlink" href="tel:+18558828863">Or call 1.855.882.8863</a></div>
 <div class="trust fade" style="animation-delay:.85s">
-<div><b data-count="4.9" data-dec="1">4.9</b><span>Google rating, 34 reviews</span></div>
-<div><b data-count="15" data-suf="+">15+</b><span>Years in laser work</span></div>
-<div><b>A+</b><span>Better Business Bureau</span></div>
+<div><b class="gold" data-count="4.9" data-dec="1">4.9</b><span>Google rating, 34 reviews</span></div>
+<div><b class="gold" data-count="15" data-suf="+">15+</b><span>Years in laser work</span></div>
+<div><b class="gold">A+</b><span>Better Business Bureau</span></div>
 </div>
 </div>
 <div class="arch">
@@ -329,13 +376,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 
 <section class="band" id="treatments"><div class="wrap">
 <div class="secthead reveal">
-<div><p class="kick">Treatments</p><h2>Removal is our specialty, not one service among many</h2></div>
+<div><p class="kick">Treatments</p><h2>Removal is <i class="gold">our specialty</i>, not one service among many</h2></div>
 <p>Every treatment is planned and performed by Marina. Prices shown are starting points from the current price list. Your exact quote comes at your free consultation.</p>
 </div>
-<div class="tx reveal">
-<div class="tlist" role="tablist" aria-label="Treatments" id="tlist"></div>
+<div class="txs" id="txs"><div class="tx reveal">
+<div><div class="tlist" role="tablist" aria-label="Treatments" id="tlist"><span class="rail" aria-hidden="true"><i id="railfill"></i></span></div><p class="hint" aria-hidden="true">Scroll to explore each treatment</p></div>
 <div class="tpanel" role="tabpanel" id="tpanel" aria-live="polite"></div>
-</div>
+</div></div>
 <div class="acc" id="acc"></div>
 </div></section>
 
@@ -388,7 +435,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 </div>
 <div class="reveal d1">
 <p class="kick">About Marina</p>
-<h2>The same expert, from consultation to final session</h2>
+<h2><i class="gold lt">The same expert</i>, from consultation to final session</h2>
 <p class="muted" style="margin-top:24px">Marina Munroe owns Clean Canvas and treats every client herself. Trained in Quebec and Vancouver, she has spent more than 15 years in laser work. Clients describe her as knowledgeable, honest and kind, and many come to her after a poor experience elsewhere.</p>
 <p class="sig">Marina Munroe</p>
 <div class="pillars">
@@ -448,7 +495,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 </div></section>
 
 <section class="band closing"><div class="wrap reveal">
-<h2>Ready for a <em>clean canvas?</em></h2>
+<h2>Ready for a <em class="gold sh">clean canvas?</em></h2>
+<span class="goldrule" aria-hidden="true"></span>
 <p>Choose a time with Marina online in about a minute. You get an email confirmation straight away.</p>
 <button class="btn" data-book>Book a free consultation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
 </div></section>
@@ -487,14 +535,30 @@ const T=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inner=t=>`<p>${esc(t.d)}</p>${t.rows?`<div class="skinrows">${t.rows.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`:`<div class="meta">${t.m.map(x=>`<span>${esc(x[0])}: <b>${esc(x[1])}</b></span>`).join('')}</div>`}<button class="btn" data-book data-svc="${t.id}" style="margin-top:${t.rows?22:0}px">Book a consultation</button>`;
 const tl=document.getElementById('tlist'),tp=document.getElementById('tpanel');
-tl.innerHTML=T.map((t,i)=>`<button class="tbtn" role="tab" id="tab-${t.id}" aria-selected="${i===0}" aria-controls="tpanel" data-i="${i}"><h3>${esc(t.n)}</h3><span class="pr">${esc(t.p)}</span></button>`).join('');
+tl.insertAdjacentHTML('beforeend',T.map((t,i)=>`<button class="tbtn" role="tab" id="tab-${t.id}" aria-selected="${i===0}" aria-controls="tpanel" data-i="${i}"><h3>${esc(t.n)}</h3><span class="pr">${esc(t.p)}</span></button>`).join(''));
 let cur=-1;
 const sel=i=>{if(i===cur)return;cur=i;const t=T[i];tl.querySelectorAll('.tbtn').forEach((b,j)=>b.setAttribute('aria-selected',j===i));tp.innerHTML=`<figure><img src="${IMG[t.img]}" alt="${esc(t.alt)}"></figure><div class="info"><h3>${esc(t.n)}</h3><div style="margin-top:12px">${inner(t)}</div></div>`};
-tl.addEventListener('click',e=>{const b=e.target.closest('.tbtn');if(b)sel(+b.dataset.i)});
-tl.addEventListener('mouseover',e=>{const b=e.target.closest('.tbtn');if(b&&matchMedia('(hover:hover)').matches)sel(+b.dataset.i)});
-tl.addEventListener('keydown',e=>{const bs=[...tl.querySelectorAll('.tbtn')];const k=bs.indexOf(document.activeElement);if(k<0)return;let n=k;if(e.key==='ArrowDown')n=(k+1)%bs.length;else if(e.key==='ArrowUp')n=(k-1+bs.length)%bs.length;else return;e.preventDefault();bs[n].focus();sel(n)});
-sel(0);
-document.getElementById('acc').innerHTML=T.map((t,i)=>`<details${i?'':' open'}><summary>${esc(t.n)} <span style="font:300 13px/1.3 Jost,sans-serif;color:var(--soft);margin-left:auto;text-align:right;max-width:8.5em">${esc(t.p)}</span></summary><div style="padding-bottom:28px"><img src="${IMG[t.img]}" alt="${esc(t.alt)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px"><div style="color:var(--soft)">${inner(t)}</div></div></details>`).join('');
+/* desktop: the selected treatment follows the scroll inside a sticky stage */
+const txs=document.getElementById('txs'),fill=document.getElementById('railfill');
+let scrolly=false,zone=-1,stTop=96;const stage=txs.querySelector('.tx');
+const place=()=>{if(!scrolly){stage.style.top='';return}const keep=cur;let mx=0;for(let i=0;i<T.length;i++){cur=-1;sel(i);mx=Math.max(mx,stage.offsetHeight)}cur=-1;sel(keep<0?0:keep);stTop=Math.round(Math.max(90,Math.min((innerHeight-mx)/2+33,innerHeight-mx-12)));stage.style.top=stTop+'px'};
+const setMode=()=>{const on=matchMedia('(min-width:861px) and (min-height:640px)').matches;if(on!==scrolly){scrolly=on;txs.classList.toggle('on',on);tp.setAttribute('aria-live',on?'off':'polite');zone=-1}place()};
+const span=()=>{const r=txs.getBoundingClientRect(),st=stage.offsetHeight;return{top:r.top-stTop,len:Math.max(1,r.height-st)}};
+const goTo=i=>{sel(i);if(!scrolly)return;const s=span();const y=scrollY+s.top+(i+.5)/T.length*s.len;zone=i;scrollTo({top:y,behavior:RM?'auto':'smooth'})};
+const txScroll=()=>{if(!scrolly)return;const s=span();const p=Math.max(0,Math.min(1,-s.top/s.len));fill.style.transform=`scaleY(${p.toFixed(4)})`;const z=Math.min(T.length-1,Math.floor(p*T.length));if(z!==zone){zone=z;sel(z)}};
+tl.addEventListener('click',e=>{const b=e.target.closest('.tbtn');if(b)goTo(+b.dataset.i)});
+tl.addEventListener('mouseover',e=>{const b=e.target.closest('.tbtn');if(b&&!scrolly&&matchMedia('(hover:hover)').matches)sel(+b.dataset.i)});
+tl.addEventListener('keydown',e=>{const bs=[...tl.querySelectorAll('.tbtn')];const k=bs.indexOf(document.activeElement);if(k<0)return;let n=k;if(e.key==='ArrowDown')n=(k+1)%bs.length;else if(e.key==='ArrowUp')n=(k-1+bs.length)%bs.length;else return;e.preventDefault();bs[n].focus();goTo(n)});
+sel(0);setMode();
+const acc=document.getElementById('acc');
+acc.innerHTML=T.map((t,i)=>`<div class="mc" data-i="${i}"><button class="mh" aria-expanded="false" aria-controls="mb-${t.id}"><span>${esc(t.n)}</span><span class="pr">${esc(t.p)}</span></button><div class="mb" id="mb-${t.id}"><div class="mbi"><figure><img src="${IMG[t.img]}" alt="${esc(t.alt)}" loading="lazy"></figure><div class="tx2">${inner(t)}</div></div></div></div>`).join('');
+/* mobile: cards open as they reach the reading line and close again below it when scrolling back up */
+const mcs=[...acc.querySelectorAll('.mc')];
+const setOpen=(c,o)=>{if(c.classList.contains('open')===o)return;c.classList.toggle('open',o);c.querySelector('.mh').setAttribute('aria-expanded',o);c.querySelector('.mb').inert=!o};
+mcs.forEach(c=>{c.querySelector('.mb').inert=true});
+acc.addEventListener('click',e=>{const h=e.target.closest('.mh');if(!h)return;const c=h.parentElement;c.dataset.manual=1;setOpen(c,!c.classList.contains('open'))});
+const accScroll=()=>{if(scrolly||!acc.offsetParent)return;const vh=innerHeight;for(const c of mcs){if(c.dataset.manual)continue;const t=c.getBoundingClientRect().top;if(t<vh*.72)setOpen(c,true);else if(t>vh*.9)setOpen(c,false)}};
+addEventListener('beforeprint',()=>mcs.forEach(c=>setOpen(c,true)));
 
 const R=[
 ["She always makes me feel comfortable and is informative about what's happening and what the next steps will look like.","Lindsay M."],
@@ -522,9 +586,10 @@ document.getElementById('faqs').innerHTML=F.map((f,i)=>`<details${i?'':' open'}>
 const hdr=document.getElementById('hdr'),mbar=document.getElementById('mbar');
 const pars=[...document.querySelectorAll('.par')];
 let tick=false,loaded=false;setTimeout(()=>{loaded=true;onScroll()},1600);
-const onScroll=()=>{tick=false;const y=scrollY;hdr.classList.toggle('scrolled',y>10);mbar.classList.toggle('show',y>120||loaded);
+const onScroll=()=>{tick=false;const y=scrollY;txScroll();accScroll();hdr.classList.toggle('scrolled',y>10);mbar.classList.toggle('show',y>120||loaded);
 if(!RM){const vh=innerHeight;for(const el of pars){const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const c=(r.top+r.height/2-vh/2);const v=Math.max(-34,Math.min(34,c*parseFloat(el.dataset.par)));el.style.transform=`translate3d(0,${v.toFixed(1)}px,0)`}}};
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',()=>{setMode();if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.onclick=()=>{const o=nav.classList.toggle('show');menu.setAttribute('aria-expanded',o)};
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('show');menu.setAttribute('aria-expanded','false')}});
